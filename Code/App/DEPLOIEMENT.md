@@ -52,7 +52,7 @@ l'offre gratuite s'endort après 15 min et n'a pas de disque) et **Fly.io** (ave
 
 ## Connecter l'ESP32 au serveur en ligne
 
-Dans `Code/Arduino/esp32_wifi/secrets.h`, décommenter la ligne `SERVEUR_EN_LIGNE` et y mettre le domaine :
+Dans `Code/Microcontroller/esp32_wifi/secrets.h`, décommenter la ligne `SERVEUR_EN_LIGNE` et y mettre le domaine :
 
 ```c
 #define SERVEUR_EN_LIGNE "xxx.up.railway.app"   // le domaine, sans https:// ni / à la fin

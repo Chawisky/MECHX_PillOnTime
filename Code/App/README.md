@@ -141,7 +141,7 @@ distributeur/
 │       └── app-socket.js temps réel vers les navigateurs (/ws/app)
 ├── frontend/    React 18 + Vite
 │   └── src/     views/ (écrans) · modals/ (fenêtres) · components/ · state/ · api/ · styles/
-└── ../Arduino/  esp32_wifi/ (ESP32) · uno_menu/ (Uno + LCD) · tests/ (tests du matériel)
+└── ../Microcontroller/  esp32_wifi/ (ESP32) · uno_menu/ (Uno + LCD) · tests/ (tests du matériel)
 ```
 
 ### Protocole avec l'ESP32
@@ -203,14 +203,14 @@ Pendant une distribution (même lancée depuis l'app), l'écran montre la progre
 
 ## Connecter le vrai ESP32
 
-Programmes : [Code/Arduino/esp32_wifi/](../Arduino/esp32_wifi/) pour l'ESP32, [Code/Arduino/uno_menu/](../Arduino/uno_menu/) pour l'Uno.
+Programmes : [Code/Microcontroller/esp32_wifi/](../Microcontroller/esp32_wifi/) pour l'ESP32, [Code/Microcontroller/uno_menu/](../Microcontroller/uno_menu/) pour l'Uno.
 
-Programmes de test du matériel ([Code/Arduino/tests/](../Arduino/tests/)), à utiliser un par un en cas de doute : `test_uno_lcd_encodeur` (Uno, écran, encodeur), `test_liaison_esp32` + `test_liaison_uno` (liaison série dans les deux sens), `test_tension_gpio4` (tension du pont diviseur, mesurée par l'ESP32).
+Programmes de test du matériel ([Code/Microcontroller/tests/](../Microcontroller/tests/)), à utiliser un par un en cas de doute : `test_uno_lcd_encodeur` (Uno, écran, encodeur), `test_liaison_esp32` + `test_liaison_uno` (liaison série dans les deux sens), `test_tension_gpio4` (tension du pont diviseur, mesurée par l'ESP32).
 
 1. **Serveur.** Dans `backend/.env` : `DEVICE_MODE=ws` et un `DEVICE_TOKEN` choisi (lettres et chiffres). Lance `npm start` (ou `npm run dev`) et note l'adresse IP affichée (`depuis le téléphone : http://192.168.x.x:3000`).
 2. **Pare-feu.** Le port 3000 doit être ouvert sur le réseau privé (voir [Utiliser l'application depuis le téléphone](#utiliser-lapplication-depuis-le-téléphone)). Si le téléphone ouvre l'app, l'ESP32 pourra aussi joindre le serveur.
 3. **Arduino IDE.** Installe le support ESP32 (*Gestionnaire de cartes* → « esp32 » d'Espressif) et la bibliothèque **WebSockets** de Markus Sattler (*Gestionnaire de bibliothèques*).
-4. **Identifiants.** Copie `Code/Arduino/esp32_wifi/secrets.example.h` en `secrets.h` dans le même dossier. Remplis la liste `RESEAUX[]` : un réseau Wi-Fi (**2,4 GHz**) par ligne, avec son mot de passe, l'IP du PC **sur ce réseau** et le port. Le menu *Wi-Fi* du boîtier choisit ensuite le réseau (ou *Auto*, ou *Offline*). Mets aussi le même `DEVICE_TOKEN` que dans `.env`. Ce fichier n'est jamais commité.
+4. **Identifiants.** Copie `Code/Microcontroller/esp32_wifi/secrets.example.h` en `secrets.h` dans le même dossier. Remplis la liste `RESEAUX[]` : un réseau Wi-Fi (**2,4 GHz**) par ligne, avec son mot de passe, l'IP du PC **sur ce réseau** et le port. Le menu *Wi-Fi* du boîtier choisit ensuite le réseau (ou *Auto*, ou *Offline*). Mets aussi le même `DEVICE_TOKEN` que dans `.env`. Ce fichier n'est jamais commité.
 5. **Téléversement.** Téléverse `esp32_wifi.ino` sur l'ESP32 (carte « ESP32 Dev Module »), puis `uno_menu.ino` sur l'Uno.
 6. **Vérification.** Moniteur série de l'ESP32 à 115200 bauds : `Wi-Fi "…" connecte, IP …`, puis `Connecte au serveur`. La LED bleue reste allumée (elle clignote tant que la connexion n'est pas établie). Dans l'en-tête de l'app, l'indicateur affiche « ESP32 connecté ». Le LCD affiche l'heure et la prochaine prise.
 

@@ -5,4 +5,4 @@ Code/App/backend/data/
 .DS_Store
 
 # Identifiants Wi-Fi et jeton de l'ESP32
-Code/Arduino/**/secrets.h
+Code/Microcontroller/**/secrets.h

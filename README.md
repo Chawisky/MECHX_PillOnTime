@@ -9,7 +9,7 @@ A dispenser with three bins (A, B, C). Stepper motors drop the pills one at a ti
 | Folder | Content |
 |---|---|
 | [Code/App/](Code/App/) | Web application "Pill on time": Node.js server (`backend/`), React interface (`frontend/`) and logic shared by both (`shared/`). Setup guide in [Code/App/README.md](Code/App/README.md) (French) |
-| [Code/Arduino/](Code/Arduino/) | Microcontroller code: `esp32_wifi/` (ESP32: dispensing, pill check, stock, Wi-Fi), `uno_menu/` (Arduino Uno: LCD menu and rotary encoder), `tests/` (hardware test sketches) |
+| [Code/Microcontroller/](Code/Microcontroller/) | Microcontroller code: `esp32_wifi/` (ESP32: dispensing, pill check, stock, Wi-Fi), `uno_menu/` (Arduino Uno: LCD menu and rotary encoder), `tests/` (hardware test sketches) |
 | [CAD/](CAD/) | SolidWorks parts and assembly of the prototype |
 | [Documentation/](Documentation/) | Communication protocol between the app, the server, the ESP32 and the Uno (`Protocol/`) and the app logo (`Logo/`). Diagrams and schematics are in the report |
 
