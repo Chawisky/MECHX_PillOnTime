@@ -1,0 +1,28 @@
+{
+  "name": "distributeur",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Distributeur de pilules à 3 réservoirs : application web + firmware ESP32",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n back,front -c green,cyan \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend --if-present",
+    "start": "npm run start -w backend",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "vite": "$vite"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

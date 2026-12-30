@@ -1,0 +1,7 @@
+# Ce qui n'entre pas dans l'image Docker
+**/node_modules
+frontend/dist
+backend/data
+**/.env
+.git
+*.md

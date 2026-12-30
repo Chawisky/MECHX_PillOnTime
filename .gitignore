@@ -1,0 +1,8 @@
+node_modules/
+dist/
+Code/App/backend/data/
+.env
+.DS_Store
+
+# Identifiants Wi-Fi et jeton de l'ESP32
+Code/Arduino/**/secrets.h
